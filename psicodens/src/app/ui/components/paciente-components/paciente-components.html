@@ -1,0 +1,90 @@
+<!-- paciente-components.html (VERSIÓN CORREGIDA Y SEGURA) -->
+<div class="container mx-auto p-6 max-w-6xl">
+
+  <!-- Formulario de registro de paciente -->
+  <div class="bg-white shadow-lg rounded-lg p-6 mb-8">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">Registrar Nuevo Paciente</h2>
+    
+    <form (ngSubmit)="registrar()" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      
+      <!-- Select de personas libres -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Persona</label>
+        <select [(ngModel)]="nuevoPaciente.persona.id" name="personaId" required
+                class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option [ngValue]="null" disabled>Selecciona una persona libre</option>
+          <option *ngFor="let persona of personasLibres" [ngValue]="persona.id">
+            {{ persona.nombre }} {{ persona.apellidoPaterno }} {{ persona.apellidoMaterno || '' }} (Cédula: {{ persona.cedula }})
+          </option>
+        </select>
+      </div>
+
+      <!-- Select de profesionales (CORREGIDO CON ?. y validación) -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Profesional Asignado</label>
+        <select [(ngModel)]="nuevoPaciente.profesional.id" name="profesionalId" required
+                class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option [ngValue]="null" disabled>Selecciona un profesional</option>
+          <option *ngFor="let profesional of profesionales" 
+                  [ngValue]="profesional.id"
+                  [disabled]="!profesional?.usuario?.persona">
+            {{ profesional?.usuario?.persona?.nombre || 'Cargando...' }} 
+            {{ profesional?.usuario?.persona?.apellidoPaterno || '' }} 
+            {{ profesional?.usuario?.persona?.apellidoMaterno || '' }}
+            (Matrícula: {{ profesional.matriculaProfesional }})
+          </option>
+        </select>
+        <small *ngIf="profesionales.length === 0" class="text-gray-500">Cargando profesionales...</small>
+      </div>
+
+      <!-- Tipo de paciente -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Tipo de Paciente</label>
+        <select [(ngModel)]="nuevoPaciente.tipoPaciente" name="tipoPaciente" required
+                class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="" disabled>Selecciona tipo</option>
+          <option *ngFor="let tipo of tiposPaciente" [value]="tipo">{{ tipo }}</option>
+        </select>
+      </div>
+
+      <div class="md:col-span-3">
+        <button type="submit"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition">
+          Registrar Paciente
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Tabla de pacientes -->
+  <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+    <h2 class="text-2xl font-bold text-gray-800 p-6 bg-gray-50 border-b">Lista de Pacientes</h2>
+    
+    <div class="overflow-x-auto">
+      <table class="min-w-full">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="py-3 px-6 text-left text-sm font-semibold text-gray-700">Nombres y Apellidos</th>
+            <th class="py-3 px-6 text-left text-sm font-semibold text-gray-700">Teléfono</th>
+            <th class="py-3 px-6 text-left text-sm font-semibold text-gray-700">Tipo de Paciente</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          <tr *ngFor="let paciente of pacientes" class="hover:bg-gray-50">
+            <td class="py-4 px-6">
+              {{ paciente.persona?.nombre }} 
+              {{ paciente.persona?.apellidoPaterno }} 
+              {{ paciente.persona?.apellidoMaterno || '' }}
+            </td>
+            <td class="py-4 px-6">{{ paciente.persona?.telefono || 'Sin teléfono' }}</td>
+            <td class="py-4 px-6">{{ paciente.tipoPaciente }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="pacientes.length === 0" class="text-center py-10 text-gray-500">
+        No hay pacientes registrados aún.
+      </div>
+    </div>
+  </div>
+</div>

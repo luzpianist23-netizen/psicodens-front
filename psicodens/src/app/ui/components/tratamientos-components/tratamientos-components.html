@@ -1,0 +1,180 @@
+<!-- tratamientos.component.html -->
+<div class="container mx-auto p-6 max-w-6xl">
+  <!-- Botones para iniciar registro -->
+  <div class="flex gap-4 mb-8">
+    <button 
+      (click)="mostrarOdontologico()"
+      class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition">
+      Registrar Tratamiento Odontológico
+    </button>
+    <button 
+      (click)="mostrarPsicologico()"
+      class="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg transition">
+      Registrar Tratamiento Psicológico
+    </button>
+  </div>
+
+  <!-- Formulario Odontológico (condicional) -->
+  <div *ngIf="mostrarFormularioOdontologico" class="bg-white shadow-lg rounded-lg p-6 mb-8">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">Registrar Tratamiento Odontológico</h2>
+    
+    <form (ngSubmit)="registrarOdontologico()" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <input 
+        type="date" 
+        [(ngModel)]="nuevoTratamientoOdontologico.fechaInicio" 
+        name="fechaInicio"
+        placeholder="Fecha Inicio" 
+        class="border border-gray-300 rounded px-3 py-2" 
+        required>
+
+      <select 
+        [(ngModel)]="nuevoTratamientoOdontologico.profesionalId" 
+        name="profesionalId"
+        class="border border-gray-300 rounded px-3 py-2" 
+        required>
+        <option [ngValue]="0" disabled>Selecciona Profesional</option>
+        <option *ngFor="let prof of profesionales" [ngValue]="prof.id">
+          {{ prof.usuario.persona.nombre }} {{ prof.usuario.persona.apellidoPaterno }}
+        </option>
+      </select>
+
+      <select 
+        [(ngModel)]="nuevoTratamientoOdontologico.pacienteId" 
+        name="pacienteId"
+        class="border border-gray-300 rounded px-3 py-2" 
+        required>
+        <option [ngValue]="0" disabled>Selecciona Paciente</option>
+        <option *ngFor="let pac of pacientes" [ngValue]="pac.id">
+          {{ pac.persona.nombre }} {{ pac.persona.apellidoPaterno }}
+        </option>
+      </select>
+
+      <select 
+        [(ngModel)]="nuevoTratamientoOdontologico.servicioOdontologicoId" 
+        name="servicioOdontologicoId"
+        class="border border-gray-300 rounded px-3 py-2" 
+        required>
+        <option [ngValue]="0" disabled>Selecciona Servicio Odontológico</option>
+        <option *ngFor="let serv of serviciosOdontologicos" [ngValue]="serv.id">
+          {{ serv.nombre }} ({{ serv.precio }})
+        </option>
+      </select>
+
+      <textarea 
+        [(ngModel)]="nuevoTratamientoOdontologico.observaciones" 
+        name="observaciones"
+        placeholder="Observaciones" 
+        class="border border-gray-300 rounded px-3 py-2 md:col-span-2"></textarea>
+
+      <button type="submit" class="bg-blue-600 text-white py-3 rounded-lg md:col-span-2">Registrar</button>
+      <button type="button" (click)="cancelarFormulario()" class="bg-gray-500 text-white py-3 rounded-lg md:col-span-2">Cancelar</button>
+    </form>
+  </div>
+
+  <!-- Formulario Psicológico (condicional) -->
+  <div *ngIf="mostrarFormularioPsicologico" class="bg-white shadow-lg rounded-lg p-6 mb-8">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">Registrar Tratamiento Psicológico</h2>
+    
+    <form (ngSubmit)="registrarPsicologico()" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <input 
+        type="date" 
+        [(ngModel)]="nuevoTratamientoPsicologico.fechaInicio" 
+        name="fechaInicio"
+        placeholder="Fecha Inicio" 
+        class="border border-gray-300 rounded px-3 py-2" 
+        required>
+
+      <select 
+        [(ngModel)]="nuevoTratamientoPsicologico.profesionalId" 
+        name="profesionalId"
+        class="border border-gray-300 rounded px-3 py-2" 
+        required>
+        <option [ngValue]="0" disabled>Selecciona Profesional</option>
+        <option *ngFor="let prof of profesionales" [ngValue]="prof.id">
+          {{ prof.usuario.persona.nombre }} {{ prof.usuario.persona.apellidoPaterno }}
+        </option>
+      </select>
+
+      <select 
+        [(ngModel)]="nuevoTratamientoPsicologico.pacienteId" 
+        name="pacienteId"
+        class="border border-gray-300 rounded px-3 py-2" 
+        required>
+        <option [ngValue]="0" disabled>Selecciona Paciente</option>
+        <option *ngFor="let pac of pacientes" [ngValue]="pac.id">
+          {{ pac.persona.nombre }} {{ pac.persona.apellidoPaterno }}
+        </option>
+      </select>
+
+      <select 
+        [(ngModel)]="nuevoTratamientoPsicologico.servicioPsicologicoId" 
+        name="servicioPsicologicoId"
+        class="border border-gray-300 rounded px-3 py-2" 
+        required>
+        <option [ngValue]="0" disabled>Selecciona Servicio Psicológico</option>
+        <option *ngFor="let serv of serviciosPsicologicos" [ngValue]="serv.id">
+          {{ serv.nombre }} ({{ serv.precio }})
+        </option>
+      </select>
+
+      <textarea 
+        [(ngModel)]="nuevoTratamientoPsicologico.observaciones" 
+        name="observaciones"
+        placeholder="Observaciones" 
+        class="border border-gray-300 rounded px-3 py-2 md:col-span-2"></textarea>
+
+      <button type="submit" class="bg-green-600 text-white py-3 rounded-lg md:col-span-2">Registrar</button>
+      <button type="button" (click)="cancelarFormulario()" class="bg-gray-500 text-white py-3 rounded-lg md:col-span-2">Cancelar</button>
+    </form>
+  </div>
+
+  <!-- Tabla de tratamientos -->
+  <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+    <h2 class="text-2xl font-bold text-gray-800 p-6 bg-gray-50 border-b">Lista de Tratamientos</h2>
+    
+    <div class="overflow-x-auto">
+      <table class="min-w-full">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="py-3 px-4 text-left">Fecha Inicio</th>
+            <th class="py-3 px-4 text-left">Estado</th>
+            <th class="py-3 px-4 text-left">Observaciones</th>
+            <th class="py-3 px-4 text-left">Profesional</th>
+            <th class="py-3 px-4 text-left">Paciente</th>
+            <th class="py-3 px-4 text-left">Servicio</th>
+            <th class="py-3 px-4 text-left">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          <tr *ngFor="let tratamiento of tratamientos" class="hover:bg-gray-50">
+            <td class="py-4 px-4">{{ tratamiento.fechaInicio }}</td>
+            <td class="py-4 px-4">{{ tratamiento.estado ? 'Activo' : 'Culminado' }}</td>
+            <td class="py-4 px-4">{{ tratamiento.observaciones || 'Sin observaciones' }}</td>
+            <td class="py-4 px-4">
+              {{ tratamiento.profesional.usuario.persona.nombre }} {{ tratamiento.profesional.usuario.persona.apellidoPaterno }}
+            </td>
+            <td class="py-4 px-4">
+              {{ tratamiento.paciente.persona.nombre }} {{ tratamiento.paciente.persona.apellidoPaterno }}
+            </td>
+            <td class="py-4 px-4">
+              {{ tratamiento.servicioOdontologico?.nombre || tratamiento.servicioPsicologico?.nombre || 'Sin servicio' }}
+            </td>
+            <td class="py-4 px-4">
+              <button 
+                *ngIf="tratamiento.estado"
+                (click)="culminar(tratamiento.id!)"
+                class="bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-lg">
+                Culminar
+              </button>
+              <span *ngIf="!tratamiento.estado">Culminado</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="tratamientos.length === 0" class="text-center py-10 text-gray-500">
+        No hay tratamientos registrados aún.
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,101 @@
+<!-- personas-components.html (VERSIÓN CORREGIDA Y FUNCIONAL) -->
+<div class="container mx-auto p-6 max-w-6xl">
+
+  <!-- Formulario de registro de persona -->
+  <div class="bg-white shadow-lg rounded-lg p-6 mb-8">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">Registrar Nueva Persona</h2>
+    
+    <form (ngSubmit)="registrar()" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <input type="text" [(ngModel)]="nuevaPersona.nombre" name="nombre" placeholder="Nombre" required
+             class="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+      <input type="text" [(ngModel)]="nuevaPersona.apellidoPaterno" name="apellidoPaterno" placeholder="Apellido Paterno" required
+             class="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+      <input type="text" [(ngModel)]="nuevaPersona.apellidoMaterno" name="apellidoMaterno" placeholder="Apellido Materno"
+             class="border border-gray-300 rounded px-3 py-2">
+      <input type="text" [(ngModel)]="nuevaPersona.cedula" name="cedula" placeholder="Cédula" required
+             class="border border-gray-300 rounded px-3 py-2">
+      <input type="email" [(ngModel)]="nuevaPersona.email" name="email" placeholder="Email" required
+             class="border border-gray-300 rounded px-3 py-2">
+      <input type="text" [(ngModel)]="nuevaPersona.telefono" name="telefono" placeholder="Teléfono"
+             class="border border-gray-300 rounded px-3 py-2">
+
+      <button type="submit"
+              class="md:col-span-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition">
+        Registrar Persona
+      </button>
+    </form>
+  </div>
+
+  <!-- FORMULARIO DE ASIGNAR USUARIO - AHORA ESTÁ FIJO ARRIBA DE LA TABLA -->
+  <div *ngIf="mostrarFormularioUsuario"
+       class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl shadow-2xl p-8 max-w-md w-full">
+      <h3 class="text-2xl font-bold text-gray-800 mb-6">
+        Asignar Usuario a: <span class="text-indigo-600">{{ obtenerNombrePersona(personaSeleccionadaId) }}</span>
+      </h3>
+
+      <form (ngSubmit)="registrarUsuario()" class="space-y-5">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+          <input type="text" [(ngModel)]="nuevoUsuario.username" name="username" required
+                 class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Contraseña</label>
+          <input type="password" [(ngModel)]="nuevoUsuario.passwordHash" name="passwordHash" required
+                 class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+
+        <div class="flex gap-3 pt-4">
+          <button type="submit"
+                  class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg transition">
+            Asignar Usuario
+          </button>
+          <button type="button" (click)="cancelarAsignacion()"
+                  class="flex-1 bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 rounded-lg transition">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tabla de personas -->
+  <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+    <h2 class="text-2xl font-bold text-gray-800 p-6 bg-gray-50 border-b">Lista de Personas</h2>
+    
+    <div class="overflow-x-auto">
+      <table class="min-w-full">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="py-3 px-6 text-left text-sm font-semibold text-gray-700">Nombres y Apellidos</th>
+            <th class="py-3 px-6 text-left text-sm font-semibold text-gray-700">Cédula</th>
+            <th class="py-3 px-6 text-left text-sm font-semibold text-gray-700">Teléfono</th>
+            <th class="py-3 px-6 text-left text-sm font-semibold text-gray-700">Usuario</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          <tr *ngFor="let persona of personas" class="hover:bg-gray-50">
+            <td class="py-4 px-6">
+              {{ persona.nombre }} {{ persona.apellidoPaterno }} {{ persona.apellidoMaterno || '' }}
+            </td>
+            <td class="py-4 px-6">{{ persona.cedula }}</td>
+            <td class="py-4 px-6">{{ persona.telefono || 'Sin teléfono' }}</td>
+            <td class="py-4 px-6">
+              <button 
+                (click)="seleccionarPersonaParaUsuario(persona.id!)"
+                class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 px-6 rounded-lg transition text-sm">
+                Asignar Usuario
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="personas.length === 0" class="text-center py-12 text-gray-500">
+        No hay personas registradas aún.
+      </div>
+    </div>
+  </div>
+</div>

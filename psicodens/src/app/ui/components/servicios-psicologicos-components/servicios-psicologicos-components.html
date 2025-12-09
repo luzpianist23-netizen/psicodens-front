@@ -1,0 +1,59 @@
+<!-- ServiciosPsicologicosComponent html (servicios-psicologicos.component.html) -->
+<div class="container mx-auto p-6 max-w-6xl">
+  <!-- Formulario de registro -->
+  <div class="bg-white shadow-lg rounded-lg p-6 mb-8">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">Registrar Servicio Psicológico</h2>
+    
+    <form (ngSubmit)="registrar()" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <input 
+        type="text" 
+        [(ngModel)]="nuevoServicio.nombre" 
+        name="nombre"
+        placeholder="Nombre del servicio" 
+        class="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" 
+        required>
+
+      <input 
+        type="number" 
+        [(ngModel)]="nuevoServicio.precio" 
+        name="precio"
+        placeholder="Precio" 
+        class="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" 
+        required min="0" step="0.01">
+
+      <button 
+        type="submit"
+        class="md:col-span-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition">
+        Registrar Servicio
+      </button>
+    </form>
+  </div>
+
+  <!-- Tabla de servicios -->
+  <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+    <h2 class="text-2xl font-bold text-gray-800 p-6 bg-gray-50 border-b">Lista de Servicios Psicológicos</h2>
+    
+    <div class="overflow-x-auto">
+      <table class="min-w-full">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="py-3 px-6 text-left text-sm font-semibold text-gray-700">Nombre</th>
+            <th class="py-3 px-6 text-left text-sm font-semibold text-gray-700">Precio</th>
+            <th class="py-3 px-6 text-left text-sm font-semibold text-gray-700">Activo</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          <tr *ngFor="let servicio of servicios" class="hover:bg-gray-50">
+            <td class="py-4 px-6">{{ servicio.nombre }}</td>
+            <td class="py-4 px-6">{{ servicio.precio | currency:'USD':'symbol':'1.2-2' }}</td>
+            <td class="py-4 px-6">{{ servicio.activo ? 'Sí' : 'No' }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="servicios.length === 0" class="text-center py-10 text-gray-500">
+        No hay servicios psicológicos registrados aún.
+      </div>
+    </div>
+  </div>
+</div>

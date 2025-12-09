@@ -1,0 +1,33 @@
+<!-- ProfesionalComponent html (profesional.component.html) -->
+<div class="container mx-auto p-6 max-w-6xl">
+  <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+    <h2 class="text-2xl font-bold text-gray-800 p-6 bg-gray-50 border-b">Lista de Profesionales</h2>
+    
+    <div class="overflow-x-auto">
+      <table class="min-w-full">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="py-3 px-6 text-left text-sm font-semibold text-gray-700">Matrícula</th>
+            <th class="py-3 px-6 text-left text-sm font-semibold text-gray-700">Nombres y Apellidos</th>
+            <th class="py-3 px-6 text-left text-sm font-semibold text-gray-700">Descripción</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          <tr *ngFor="let profesional of profesionales" class="hover:bg-gray-50">
+            <td class="py-4 px-6">{{ profesional.matriculaProfesional }}</td>
+            <td class="py-4 px-6">
+              {{ profesional.usuario.persona.nombre }} 
+              {{ profesional.usuario.persona.apellidoPaterno }} 
+              {{ profesional.usuario.persona.apellidoMaterno || '' }}
+            </td>
+            <td class="py-4 px-6">{{ profesional.descripcion || 'Sin descripción' }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="profesionales.length === 0" class="text-center py-10 text-gray-500">
+        No hay profesionales registrados aún.
+      </div>
+    </div>
+  </div>
+</div>

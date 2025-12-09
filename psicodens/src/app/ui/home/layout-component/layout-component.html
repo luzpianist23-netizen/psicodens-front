@@ -1,0 +1,57 @@
+<header class="w-full bg-black text-white shadow-md">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+
+    <!-- LOGO -->
+    <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-full bg-[#32e0c4] flex items-center justify-center">
+        <span class="text-black font-bold text-xl">P</span>
+      </div>
+      <h1 class="text-2xl font-bold tracking-wide">Psicodens</h1>
+    </div>
+
+    <!-- NAV desktop -->
+    <nav class="hidden md:flex space-x-8 text-white items-center">
+
+      <a routerLink="/principal/personas" class="hover:text-[#32e0c4] transition cursor-pointer">Personas</a>
+      <a routerLink="/principal/profesionales" class="hover:text-[#32e0c4] transition cursor-pointer">Profesionales</a>
+      <a routerLink="/principal/recepcionistas" class="hover:text-[#32e0c4] transition cursor-pointer">Recepcionistas</a>
+
+      <!-- Servicios Clínicos -->
+      <div class="relative group">
+        <button class="hover:text-[#32e0c4] transition cursor-pointer font-medium">
+          Servicios Clínicos
+        </button>
+        <div class="absolute top-full left-0 w-56 bg-black border border-[#32e0c4] rounded-md hidden group-hover:block z-50">
+          <a  routerLink="/principal/serviceOdontologico" class="block px-4 py-2 hover:bg-[#32e0c4] hover:text-black cursor-pointer">Servicio Odontológico</a>
+          <a  routerLink="/principal/servicePsicologico" class="block px-4 py-2 hover:bg-[#32e0c4] hover:text-black cursor-pointer">Servicio Psicológico</a>
+        </div>
+      </div>
+
+      <!-- Atención Clínica Dropdown -->
+      <div class="relative group">
+        <button class="hover:text-[#32e0c4] transition cursor-pointer font-medium">
+          Atención Clínica
+        </button>
+        <div class="absolute top-full left-0 w-56 bg-black border border-[#32e0c4] rounded-md hidden group-hover:block z-50">
+          <a routerLink="/principal/pacientes" class="block px-4 py-2 hover:bg-[#32e0c4] hover:text-black cursor-pointer">
+            Pacientes
+          </a>
+          <a routerLink="/principal/tratamientos" class="block px-4 py-2 hover:bg-[#32e0c4] hover:text-black cursor-pointer">
+            Tratamientos
+          </a>
+        </div>
+      </div>
+
+      <a routerLink="/principal/pagos"  class="hover:text-[#32e0c4] transition cursor-pointer">Pagos</a>
+      <a routerLink="/principal/citas" class="hover:text-[#32e0c4] transition cursor-pointer">Citas</a>
+
+      <!-- Botón de reserva -->
+     
+    </nav>
+
+  </div>
+</header>
+
+<section class="p-4">
+  <router-outlet></router-outlet>
+</section>

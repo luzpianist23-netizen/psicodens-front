@@ -1,0 +1,33 @@
+<!-- RecepcionistaComponent html (recepcionista.component.html) -->
+<div class="container mx-auto p-6 max-w-6xl">
+  <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+    <h2 class="text-2xl font-bold text-gray-800 p-6 bg-gray-50 border-b">Lista de Recepcionistas</h2>
+    
+    <div class="overflow-x-auto">
+      <table class="min-w-full">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="py-3 px-6 text-left text-sm font-semibold text-gray-700">Nombres y Apellidos</th>
+            <th class="py-3 px-6 text-left text-sm font-semibold text-gray-700">Turno</th>
+            <th class="py-3 px-6 text-left text-sm font-semibold text-gray-700">Observaciones</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          <tr *ngFor="let recepcionista of recepcionistas" class="hover:bg-gray-50">
+            <td class="py-4 px-6">
+              {{ recepcionista.usuario.persona.nombre }} 
+              {{ recepcionista.usuario.persona.apellidoPaterno }} 
+              {{ recepcionista.usuario.persona.apellidoMaterno || '' }}
+            </td>
+            <td class="py-4 px-6">{{ recepcionista.turno || 'Sin turno' }}</td>
+            <td class="py-4 px-6">{{ recepcionista.observaciones || 'Sin observaciones' }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="recepcionistas.length === 0" class="text-center py-10 text-gray-500">
+        No hay recepcionistas registrados aún.
+      </div>
+    </div>
+  </div>
+</div>
